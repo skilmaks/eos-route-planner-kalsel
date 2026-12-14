@@ -1,25 +1,22 @@
-EOS ROUTE PLANNER KALSEL — PWA
+EOS ROUTE PLANNER KALSEL — PWA v2
 
-Isi paket:
-- index.html: aplikasi
-- manifest.webmanifest: identitas aplikasi PWA
-- sw.js: cache shell dasar
-- icons/: ikon Android
+Fitur baru:
+- Rute bercabang: aktifkan checkbox dan tentukan jumlah maksimum SPBU per cabang.
+- Rute alternatif: OSRM dapat mengembalikan hingga 3 pilihan jalur per cabang; tekan tombol alternatif untuk mengganti garis pada peta.
+- Cabang dimulai ulang dari homebase. Pembagian dilakukan berurutan dari urutan nearest-neighbor, bukan optimasi VRP global.
 
-CARA DEPLOY (wajib HTTPS):
-1. Buat repository GitHub baru, misalnya eos-route-planner-kalsel.
-2. Upload seluruh isi folder ini (bukan folder pembungkusnya) ke root repository.
-3. GitHub: Settings > Pages > Deploy from a branch > main > /(root) > Save.
-4. Tunggu GitHub Pages menerbitkan URL HTTPS.
-5. Buka URL tersebut di Chrome Android.
-6. Menu Chrome (⋮) > Install app / Tambahkan ke layar utama.
+Deploy:
+1. Ekstrak ZIP.
+2. Upload isi folder ke root repository GitHub (replace index.html, manifest, sw.js, dan folder icons).
+3. GitHub Pages tetap menggunakan main / (root).
+4. Setelah deploy, refresh aplikasi. Jika PWA masih menampilkan versi lama, tutup aplikasi lalu buka kembali atau hapus cache situs.
 
-API KEY:
-- Masukkan MapTiler API key di kolom aplikasi setelah aplikasi dibuka.
-- Key disimpan di localStorage browser pada perangkat tersebut.
-- Jangan memasukkan key rahasia/administratif. Batasi key MapTiler untuk domain situs setelah URL hosting diketahui.
-- Jangan bagikan file yang berisi key tertanam.
+MapTiler:
+- Masukkan API key MapTiler di kolom aplikasi.
+- Key disimpan pada localStorage browser.
+- Batasi key pada domain GitHub Pages setelah URL tersedia.
 
-BATASAN:
-- PWA shell dapat dicache, tetapi peta MapTiler, Leaflet CDN, dan routing tetap membutuhkan internet.
-- Untuk versi tim/operasional multi-user, diperlukan backend dan database bersama; versi ini masih prototype sisi browser.
+Catatan:
+- Jalur alternatif bergantung pada OSRM publik dan mungkin hanya satu jalur yang tersedia.
+- Rute peta memerlukan internet. Estimasi EOS tetap Haversine × 1,333.
+- Cabang belum memperhitungkan jadwal, kapasitas personel, jam SPBU, atau kondisi jalan aktual.
